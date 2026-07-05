@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // Function to normalize weight to kilograms
+      function normalizeUnits(manifest) {
+        // Create a shallow copy to avoid mutating the original
+        const normalized = { ...manifest };
+
+        if (normalized.unit === "lb") {
+          normalized.weight = +(normalized.weight * 0.45).toFixed(2); // Convert lb to kg
+          normalized.unit = "kg";
+        }
+
+        return normalized;
+      }
+
+      // Function to validate a manifest object
+      function validateManifest(manifest) {
+        const result = {};
+
+        // Validate containerId
+        if (!("containerId" in manifest)) {
+          result.containerId = "Missing";
+        } else if (
+          !Number.isInteger(manifest.containerId) ||
+          manifest.containerId <= 0
+        ) {
+          result.containerId = "Invalid";
+        }
+
+        // Validate destination
+        if (!("destination" in manifest)) {
+          result.destination = "Missing";
+        } else if (
+          typeof manifest.destination !== "string" ||
+          manifest.destination.trim() === ""
+        ) {
+          result.destination = "Invalid";
+        }
+
+        // Validate weight
+        if (!("weight" in manifest)) {
+          result.weight = "Missing";
+        } else if (
+          typeof manifest.weight !== "number" ||
+          manifest.weight <= 0 ||
+          Number.isNaN(manifest.weight)
+        ) {
+          result.weight = "Invalid";
+        }
+
+        // Validate unit
+        if (!("unit" in manifest)) {
+          result.unit = "Missing";
+        } else if (manifest.unit !== "kg" && manifest.unit !== "lb") {
+          result.unit = "Invalid";
+        }
+
+        // Validate hazmat
+        if (!("hazmat" in manifest)) {
+          result.hazmat = "Missing";
+        } else if (typeof manifest.hazmat !== "boolean") {
+          result.hazmat = "Invalid";
+        }
+
+        return result;
+      }
+
+      // Function to process manifest
+      function processManifest(manifest) {
+        const validation = validateManifest(manifest);
+
+        // Check if the manifest is valid (empty object means valid)
+        const isValid = Object.keys(validation).length === 0;
+
+        if (isValid) {
+          console.log(`Validation success: ${manifest.containerId}`);
+          const normalized = normalizeUnits(manifest);
+          console.log(`Total weight: ${normalized.weight} kg`);
+        } else {
+          console.log(`Validation error: ${manifest.containerId}`);
+          console.log(validation);
+        }
+      }
+
+      const manifest = {
+        containerId: 68,
+        destination: "Salinas",
+        weight: 101,
+        unit: "lb",
+        hazmat: true,
+      };
+
+      console.log(normalizeUnits(manifest));
+      // { containerId: 68, destination: "Salinas", weight: 45.45, unit: "kg", hazmat: true }
+
+      console.log(validateManifest(manifest));
+      // {}
+
+      processManifest(manifest);
+      // Logs:
+      // Validation success: 68
+      // Total weight: 45.45 kg
+    </script>
+  </body>
+</html>

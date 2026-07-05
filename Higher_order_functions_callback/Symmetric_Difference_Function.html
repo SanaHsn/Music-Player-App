@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Build a Symmetric Difference Function</title>
+  </head>
+  <body>
+    <script>
+      function diffArray(array1, array2) {
+        const filter1 = array1.filter((e) => !array2.includes(e));
+        const filter2 = array2.filter((e) => !array1.includes(e));
+        return filter1.concat(filter2);
+      }
+      console.log(
+        diffArray(
+          ["diorite", "andesite", "grass", "dirt", "pink wool", "dead shrub"],
+          ["diorite", "andesite", "grass", "dirt", "dead shrub"],
+        ),
+      );
+    </script>
+  </body>
+</html>

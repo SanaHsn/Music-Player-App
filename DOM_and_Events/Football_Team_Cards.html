@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Build a Set of Football Team Cards</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --dark-grey: #0a0a23;
+        --light-grey: #f5f6f7;
+        --white: #ffffff;
+        --black: #000;
+      }
+
+      body {
+        background-color: var(--dark-grey);
+        text-align: center;
+        padding: 10px;
+      }
+
+      .title,
+      .options-label,
+      .team-stats,
+      footer {
+        color: var(--white);
+      }
+
+      .title {
+        margin: 1.3rem 0;
+      }
+
+      .team-stats {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        font-size: 1.3rem;
+        margin: 1.2rem 0;
+      }
+
+      .options-label {
+        font-size: 1.2rem;
+      }
+
+      .cards {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .player-card {
+        background-color: var(--light-grey);
+        padding: 1.3rem;
+        margin: 1.2rem;
+        width: 300px;
+        border-radius: 15px;
+      }
+
+      @media (max-width: 768px) {
+        .team-stats {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="title">Team stats</h1>
+    <main>
+      <div class="team-stats">
+        <p>Team: <span id="team"></span></p>
+        <p>Year: <span id="year"></span></p>
+        <p>Head coach: <span id="head-coach"></span></p>
+      </div>
+      <label class="options-label" for="players">Filter Teammates:</label>
+      <select name="players" id="players">
+        <option value="all">All Players</option>
+        <option value="forward">Position Forward</option>
+        <option value="midfielder">Position Midfielder</option>
+        <option value="defender">Position Defender</option>
+        <option value="goalkeeper">Position Goalkeeper</option>
+      </select>
+      <div class="cards" id="player-cards"></div>
+    </main>
+    <footer>&copy; freeCodeCamp</footer>
+    <script>
+      // Define the football team object with its properties and players
+      const footballTeam = {
+        team: "Lions de l'Atlas",
+        year: 1970,
+        headCoach: "Walid Regragui",
+        players: [
+          { name: "Ayoub El Kaabi", position: "forward", isCaptain: false },
+          { name: "Brahim Díaz", position: "forward", isCaptain: false },
+          { name: "Yassine Bounou", position: "goalkeeper", isCaptain: false },
+          {
+            name: "El Mehdi Benabid",
+            position: "goalkeeper",
+            isCaptain: false,
+          },
+          { name: "Achraf Hakimi", position: "defender", isCaptain: true },
+          { name: "Noussair Mazraoui", position: "defender", isCaptain: false },
+          { name: "Chadi Riad", position: "defender", isCaptain: false },
+          { name: "Hakim Ziyech", position: "midfielder", isCaptain: false },
+          { name: "Amine Harit", position: "midfielder", isCaptain: false },
+        ],
+      };
+      // Get the DOM elements to update with the team stats and player cards
+      const team = document.getElementById("team");
+      const headCoach = document.getElementById("head-coach");
+      const year = document.getElementById("year");
+      const playerCards = document.getElementById("player-cards");
+      const selectPlayers = document.getElementById("players");
+      // Set the team stats in the DOM
+      team.textContent = footballTeam.team;
+      headCoach.textContent = footballTeam.headCoach;
+      year.textContent = footballTeam.year;
+
+      // Function to generate the player cards based on the selected category
+      function Cards(playerCategory) {
+        const players =
+          playerCategory === "all"
+            ? footballTeam.players
+            : footballTeam.players.filter(
+                ({ position }) => position === playerCategory,
+              );
+
+         playerCards.innerHTML = players.map(({ isCaptain, name, position }) => {
+            return `
+                <div class="player-card">
+                    <h2>${isCaptain ? "(Captain) " : ""}${name}</h2>
+                    <p>Position: ${position}</p>
+                </div>`;
+          })
+          .join("");
+      }
+      // Add an event listener to the select element to update the player cards when the selection changes
+      selectPlayers.addEventListener("change", () => {
+          playerCards.innerHTML = Cards(selectPlayers.value);
+        });
+        // Initialize the player cards with all players
+        Cards("all");
+    </script>
+  </body>
+</html>

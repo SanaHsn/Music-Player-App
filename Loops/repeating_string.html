@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function repeatStringNumTimes(str, num) {
+        let temporary = "";
+        // J'vais mis las condition dans la boucle ce qui est faut,
+        // il faut toujours assurer si la condition est global donc dois etre en dehors la boucles
+        // sinon si la condition de la boucles est fausse la condition if ne s'executera
+        //  jamais
+
+        if (num <= 0) {
+          return "";
+        }
+
+        for (let i = 0; i < num; i++) {
+          temporary += str;
+        }
+
+        return temporary;
+      }
+      console.log(repeatStringNumTimes("str ", 2));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Implement a Matching Object Filter</title>
+  </head>
+  <body>
+    <script>
+        // Récupérer les clés d’un objet: Object.keys(source)
+
+        // Vérifier que tous les éléments d’un tableau répondent à une condition: every()
+
+        // obj[key] : represente la valeur de la clé dans l’objet actuel du tableau, 
+        // tandis que source[key] représente la valeur de la même clé dans l’objet source. 
+        // En comparant ces deux valeurs, on vérifie si l’objet actuel du tableau correspond à l’objet source pour cette clé spécifique.
+
+        // Créez une fonction qui compare une collection d’objets et retourne une nouvelle collection d’objets qui contiennent toutes les propriétés de l’objet source avec les mêmes valeurs.
+      function whatIsInAName(array, source) {
+        return array.filter((obj) =>
+          Object.keys(source).every((key) => obj[key] === source[key]),
+        );
+      }
+      console.log(
+        whatIsInAName(
+          [
+            { first: "Romeo", last: "Montague" },
+            { first: "Mercutio", last: null },
+            { first: "Tybalt", last: "Capulet" },
+          ],
+          { last: "Capulet" },
+        ),
+      ); // Output: [{ first: "Tybalt", last: "Capulet" }]
+    </script>
+  </body>
+</html>

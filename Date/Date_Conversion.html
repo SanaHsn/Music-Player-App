@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Date Conversion Program</title>
+  </head>
+  <body>
+    <h1>Date Conversion</h1>
+    <p>This is a simple date conversion page.</p>
+    <script>
+      const currentDate = new Date();
+      const currentDateFormat = `Current Date and Time: ${currentDate}`;
+      console.log(currentDateFormat);
+
+      function formatDateMMDDYYYY(date) {
+        const day = date.getDate();
+        const month = date.getMonth() + 1;
+        const year = date.getFullYear();
+
+        return `Formatted Date (MM/DD/YYYY): ${month}/${day}/${year}`;
+      }
+      console.log(formatDateMMDDYYYY(currentDate));
+
+      function formatDateLong(date) {
+        const options = {
+          month: "long",
+          day: "numeric",
+          year: "numeric",
+        };
+        const formattedDate = date.toLocaleDateString("en-US", options);
+
+        return `Formatted Date (Month Day, Year): ${formattedDate}`;
+      }
+      console.log(formatDateLong(currentDate));
+
+      console.log(new Date().getFullYear());
+      console.log(new Date().toLocaleDateString());
+      console.log(new Date().toLocaleTimeString());
+      console.log(new Date().toISOString());
+    </script>
+  </body>
+</html>

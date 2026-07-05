@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // Ma version
+      const names = [
+        "Hole-in-one!",
+        "Eagle",
+        "Birdie",
+        "Par",
+        "Bogey",
+        "Double Bogey",
+        "Go Home!",
+      ];
+
+      function golfScore(par, strokes) {
+        if (par <= 5 && strokes === 1) {
+          return `${names[0]}`;
+        } else if (par >= 4 && par <= 5 && strokes === 2) {
+          return `${names[1]}`;
+        } else if (
+          par >= 3 &&
+          par <= 5 &&
+          strokes <= 4 &&
+          par !== strokes &&
+          strokes - par !== 1
+          //   la regle est plus simple pour verfier que stocker a un point moins que par il suffie decrire : par - strokes === 1
+        ) {
+          return `${names[2]}`;
+        } else if (par === strokes) {
+          return `${names[3]}`;
+        } else if (strokes - par === 1) {
+          return `${names[4]}`;
+        } else if (strokes - par === 2) {
+          return `${names[5]}`;
+        } else if (strokes > par) {
+          return `${names[6]}`;
+        }
+      }
+      console.log(golfScore(3, 4));
+      //   LA VERSION LA PLUS SIMPLE
+    /* const names = [
+        "Hole-in-one!",
+        "Eagle",
+        "Birdie",
+        "Par",
+        "Bogey",
+        "Double Bogey",
+        "Go Home!"
+        ];
+
+        function golfScore(par, strokes){
+
+        if (strokes === 1){
+            return names[0];
+
+        } else if (par - strokes === 2){
+            return names[1];
+
+        } else if (par - strokes === 1){
+            return names[2];
+
+        } else if (par === strokes){
+            return names[3];
+
+        } else if (strokes - par === 1){
+            return names[4];
+
+        } else if (strokes - par === 2){
+            return names[5];
+
+        } else {
+            return names[6];
+        }
+
+        }
+
+        console.log(golfScore(3,4)); */
+    </script>
+  </body>
+</html>

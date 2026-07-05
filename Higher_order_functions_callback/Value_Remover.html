@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Implement a Value Remover Function</title>
+  </head>
+  <body>
+    <script>
+      // Créez une fonction qui supprime tous les éléments d'un tableau qui sont du même type 
+      // et ont la même valeur que les arguments suivants.
+      function destroyer(array, ...args) {
+        return array.filter((e) => !args.includes(e));
+      }
+      console.log(destroyer([1, 2, 3, 1, 2, 3], 2, 3));
+    </script>
+  </body>
+</html>

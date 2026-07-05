@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const lunches = [];
+
+      function addLunchToEnd(array, str) {
+        array.push(str);
+        console.log(`${str} added to the end of the lunch menu.`);
+        return array;
+      }
+      console.log(addLunchToEnd(lunches, "Tacos"));
+      console.log(addLunchToEnd(lunches, "Pizza"));
+
+      function addLunchToStart(array, str) {
+        array.unshift(str);
+        console.log(`${str} added to the start of the lunch menu.`);
+        return array;
+      }
+      console.log(addLunchToStart(lunches, "Sushi"));
+
+      function removeLastLunch(removeItem) {
+        let remove = removeItem.pop();
+        if (removeItem.length === 0) {
+          console.log("No lunches to remove.");
+        } else {
+          console.log(`${remove} removed from the end of the lunch menu.`);
+        }
+        return removeItem;
+      }
+      console.log(removeLastLunch(lunches));
+
+      function removeFirstLunch(removeItem) {
+        let remove = removeItem.shift();
+        if (removeItem.length === 0) {
+          console.log("No lunches to remove.");
+        } else {
+          console.log(`${remove} removed from the start of the lunch menu.`);
+        }
+        return removeItem;
+      }
+      console.log(removeFirstLunch(lunches));
+      //   console.log(removeFirstLunch(lunches));
+      //   RESULTAT : No lunches to remove.
+
+      function getRandomLunch(randomItem) {
+        if (randomItem.length === 0) {
+          console.log("No lunches available.");
+          return randomItem;
+        }
+
+        let item = randomItem[Math.floor(Math.random() * randomItem.length)];
+        console.log(`Randomly selected lunch: ${item}`);
+        return randomItem;
+      }
+      console.log(getRandomLunch(lunches));
+
+      function showLunchMenu(show) {
+        if (show.length === 0) {
+          console.log("The menu is empty.");
+          return show;
+        }
+
+        console.log(`Menu items: ${show.join(", ")}`);
+        return show;
+      }
+      console.log(showLunchMenu(lunches));
+    </script>
+  </body>
+</html>

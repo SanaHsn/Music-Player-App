@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Build a Smart Word Replacement Function</title>
+  </head>
+  <body>
+    <script>
+      function myReplace(str, before, after) {
+        const isCapitalized = before[0] === before[0].toUpperCase(); // check if the first letter of the word to be replaced is uppercase
+
+        const replacement = isCapitalized
+          ? after[0].toUpperCase() + after.slice(1) // capitalize the first letter of the replacement if the original word is capitalized
+          : after.toLowerCase(); // if the original word is capitalized, capitalize the replacement; otherwise, use lowercase
+
+        return str.replace(before, replacement);
+      }
+
+      console.log(myReplace("I think we should look up there", "up", "Down")); // I think we should look down there
+
+      console.log(
+        myReplace("He is Sleeping on the couch", "Sleeping", "sitting"), ); // He is Sitting on the couch
+    </script>
+  </body>
+</html>

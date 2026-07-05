@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Theme Switcher</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      body {
+        margin: 0;
+        font-family: sans-serif;
+        transition:
+          background 0.3s,
+          color 0.3s;
+      }
+      #theme-switcher-button {
+        display: block;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      ul {
+        margin: 0;
+        padding: 0;
+        padding: 10px 20px;
+      }
+
+      li {
+        list-style-type: none;
+        padding: 10px 20px;
+        cursor: pointer;
+      }
+
+      #status {
+        text-align: center;
+        min-height: 20px;
+      }
+      .theme-dark {
+        background-color: #333;
+        color: white;
+      }
+
+      .theme-light {
+        background-color: white;
+        color: black;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div>
+        <button
+          id="theme-switcher-button"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="theme-dropdown"
+        >
+          Switch Theme
+        </button>
+        <div>
+          <ul
+            id="theme-dropdown"
+            role="menu"
+            aria-labelledby="theme-switcher-button"
+            hidden
+          >
+            <li id="theme-light" role="menuitem">light</li>
+            <li id="theme-dark" role="menuitem">dark</li>
+          </ul>
+          <p id="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </main>
+    <script>
+      const themes = [
+        { name: "dark", message: "The night is yours — Dark theme is on!" },
+        { name: "light", message: "Hello sunshine — Light theme is on!" },
+      ];
+
+      // Bouton qui ouvre et ferme le menu des thèmes
+      const switcherBtn = document.getElementById("theme-switcher-button");
+
+      // Menu déroulant contenant les thèmes
+      const dropdown = document.getElementById(
+        switcherBtn.getAttribute("aria-controls"),
+      );
+
+      // Élément qui affiche le message de statut
+      const statusEl = document.getElementById("status");
+
+      // Sert à mémoriser le thème actuellement actif
+      // null = aucun thème sélectionné au départ
+      let currentTheme = null;
+
+      // Gestion de l'ouverture / fermeture du menu
+      switcherBtn.addEventListener("click", () => {
+        // Vérifie si le menu est actuellement ouvert
+        const expanded = switcherBtn.getAttribute("aria-expanded") === "true";
+
+        // Met à jour aria-expanded :
+        // true → false
+        // false → true
+        switcherBtn.setAttribute("aria-expanded", String(!expanded));
+
+        // Affiche ou cache le menu
+        dropdown.hidden = expanded;
+      });
+
+      // Gestion du clic sur un thème
+      dropdown.addEventListener("click", (e) => {
+        // Élément réellement cliqué
+        const item = e.target;
+
+        // Ignore les clics qui ne sont pas sur un menuitem
+        if (item.getAttribute("role") !== "menuitem") return;
+
+        // Récupère le nom du thème cliqué
+        // Exemple : "Dark" → "dark"
+        const themeName = item.textContent.toLowerCase();
+
+        // Si le thème est déjà actif, on ne fait rien
+        if (currentTheme === themeName) return;
+
+        // Met à jour le thème actuellement actif
+        currentTheme = themeName;
+
+        // Ajoute la classe CSS correspondante au body
+        // Exemple : theme-dark
+        document.body.className = `theme-${themeName}`;
+
+        // Recherche l'objet thème correspondant
+        const themeObj = themes.find((t) => t.name === themeName);
+
+        // Affiche le message associé au thème
+        statusEl.textContent = themeObj.message;
+
+        // Ferme le menu déroulant
+        dropdown.hidden = true;
+
+        // Met à jour l'état d'accessibilité du bouton
+        switcherBtn.setAttribute("aria-expanded", "false");
+      });
+    </script>
+  </body>
+</html>

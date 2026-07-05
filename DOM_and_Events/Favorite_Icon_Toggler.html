@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Favorite Icon Toggler</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f0f0f0;
+    }
+    .filled {
+      color: red;
+      transform: scale(1.2);
+    }
+    .item-list {
+      list-style: square;
+      font-size: 1.5rem;
+      width: 250px;
+      height: 200px;
+      background-color: gainsboro;
+      border-radius: 5px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+      padding: 10px;
+    }
+    li {
+      display: flex;
+      justify-content: space-evenly;
+      align-items: center;
+      width: 100%;
+    }
+    .favorite-icon {
+      font-size: 1.5rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+  </style>
+  <body>
+    <main>
+      <ul class="item-list">
+        <li>item 1 <button class="favorite-icon filled">&#9825;</button></li>
+        <li>item 2 <button class="favorite-icon filled">&#9825;</button></li>
+        <li>item 3 <button class="favorite-icon filled">&#9825;</button></li>
+      </ul>
+    </main>
+    <script>
+      const icons = document.querySelectorAll(".favorite-icon");
+      icons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.classList.toggle("filled");
+          if (btn.classList.contains("filled")) {
+            // contains vérifie si l'élément a la classe "filled", si oui on affiche le cœur plein, sinon on affiche le cœur vide
+            // Unicode pour cœur vide : &#9825; (♡)
+            btn.innerHTML = "&#10084;";
+          } else {
+            // Unicode pour cœur plein : &#10084; (❤)
+            btn.innerHTML = "&#9825;";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

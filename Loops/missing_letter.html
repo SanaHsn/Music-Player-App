@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>
+      “Je fais toujours suivant - précédent pour garder une logique positive.”
+    </h2>
+    <p>
+      Cas 1 : actuelle - précédente ✅ b - a = 98 - 97 = 1 c - b = 99 - 98 = 1
+      e- c = 101 - 99 = 2 ❗
+    </p>
+    <p>
+      Trouver la lettre manquante str.charCodeAt(i - 1) + 1 
+      👉 On prend la lettre précédente : c = 99 👉 On ajoute 1 : 99 + 1 = 100
+    </p>
+    <p>Cas 2 : précédente - actuelle ❌ a - b = 97 - 98 = -1</p>
+    <script>
+      function fearNotLetter(str) {
+        for (let i = 1; i < str.length; i++) {
+          if (str.charCodeAt(i) - str.charCodeAt(i - 1) > 1) {
+            return String.fromCharCode(str.charCodeAt(i - 1) + 1);
+          }
+        }
+      }
+
+      console.log(fearNotLetter("abce"));
+      
+    </script>
+  </body>
+</html>

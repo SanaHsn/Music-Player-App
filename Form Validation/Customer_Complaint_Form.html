@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Customer Complaint Form</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      h1 {
+        text-align: center;
+      }
+
+      #form {
+        max-width: 70%;
+        margin: auto;
+        border-radius: 10px;
+        box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+        padding: 10px;
+      }
+
+      input {
+        border-color: rgb(118, 118, 118);
+      }
+
+      #personal-info input,
+      #product-info input {
+        width: 100%;
+        margin-bottom: 10px;
+      }
+
+      fieldset {
+        margin-bottom: 10px;
+        border-radius: 5px;
+        border-color: rgb(118, 118, 118);
+      }
+
+      textarea {
+        width: 100%;
+        border-color: rgb(118, 118, 118);
+      }
+
+      #btn-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      #submit-btn,
+      #clear-btn {
+        margin: 10px 15px 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Complaint Form</h1>
+    <form id="form">
+      <fieldset id="personal-info">
+        <div>
+          <label for="full-name">Full Name:</label>
+          <input
+            type="text"
+            id="full-name"
+            name="full-name"
+            placeholder="John Doe"
+          />
+        </div>
+
+        <div>
+          <label for="email">Email Address:</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="example@domain.com"
+          />
+        </div>
+      </fieldset>
+      <hr />
+      <fieldset id="product-info">
+        <div>
+          <label for="order-no">Order No:</label>
+          <input
+            type="text"
+            id="order-no"
+            name="order-no"
+            placeholder="2024######"
+          />
+        </div>
+        <div>
+          <label for="product-code">Product Code:</label>
+          <input
+            type="text"
+            id="product-code"
+            name="product-code"
+            placeholder="XX##-X###-XX#"
+          />
+        </div>
+        <div>
+          <label for="quantity">Quantity:</label>
+          <input type="number" id="quantity" name="quantity" min="1" />
+        </div>
+      </fieldset>
+
+      <fieldset id="complaints-group">
+        <legend>Complaint Reason:</legend>
+        <div>
+          <input
+            type="checkbox"
+            id="damaged-product"
+            name="complaint"
+            value="damaged-product"
+          />
+          <label for="damaged-product">Damaged Product</label>
+        </div>
+
+        <div>
+          <input
+            type="checkbox"
+            id="nonconforming-product"
+            name="complaint"
+            value="nonconforming-product"
+          />
+          <label for="nonconforming-product">Nonconforming Product</label>
+        </div>
+
+        <div>
+          <input
+            type="checkbox"
+            id="delayed-dispatch"
+            name="complaint"
+            value="delayed-dispatch"
+          />
+          <label for="delayed-dispatch">Delayed Dispatch</label>
+        </div>
+
+        <div>
+          <input
+            type="checkbox"
+            id="other-complaint"
+            name="complaint"
+            value="other"
+          />
+          <label for="other-complaint">Other</label>
+        </div>
+      </fieldset>
+
+      <fieldset id="complaint-description-container">
+        <legend>Description of Complaint Reason</legend>
+        <textarea
+          placeholder="Describe the reason of your complaint in at least 20 characters"
+          name="complaint-textarea"
+          id="complaint-description"
+        ></textarea>
+      </fieldset>
+
+      <fieldset id="solutions-group">
+        <legend>Desired Solution</legend>
+        <input type="radio" name="solutions" id="refund" value="refund" />
+        <label for="refund">Refund</label>
+
+        <input type="radio" name="solutions" id="exchange" value="exchange" />
+        <label for="exchange">Exchange</label>
+
+        <input
+          type="radio"
+          name="solutions"
+          id="other-solution"
+          value="other"
+        />
+        <label for="other-solution">Other</label>
+      </fieldset>
+
+      <fieldset id="solution-description-container">
+        <legend>Description of Desired Solution</legend>
+        <textarea
+          placeholder="Describe the desired solution to your issue in at least 20 characters"
+          name="solution-textarea"
+          id="solution-description"
+        ></textarea>
+      </fieldset>
+      <div id="btn-container">
+        <button type="submit" id="submit-btn">Submit</button>
+        <span id="message-box" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <script>
+      const form = document.getElementById("form");
+
+      function validateForm() {
+        const fullName = document.getElementById("full-name").value.trim();
+
+        const email = document.getElementById("email").value.trim();
+
+        const orderNo = document.getElementById("order-no").value.trim();
+
+        const productCode = document
+          .getElementById("product-code")
+          .value.trim();
+
+        const quantity = document.getElementById("quantity").value.trim();
+
+        const complaintDescription = document
+          .getElementById("complaint-description")
+          .value.trim();
+
+        const solutionDescription = document
+          .getElementById("solution-description")
+          .value.trim();
+
+        const complaintCheckboxes = document.querySelectorAll(
+          "#complaints-group input[type='checkbox']",
+        );
+
+        const solutionRadios = document.querySelectorAll(
+          "#solutions-group input[type='radio']",
+        );
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        const orderRegex = /^2024\d{6}$/;
+
+        const productRegex = /^[A-Za-z]{2}\d{2}-[A-Za-z]\d{3}-[A-Za-z]{2}\d$/;
+
+        const fullNameValid = fullName !== "";
+
+        const emailValid = emailRegex.test(email);
+
+        const orderNoValid = orderRegex.test(orderNo);
+
+        const productCodeValid = productRegex.test(productCode);
+
+        const quantityValid =
+          Number.isInteger(Number(quantity)) && Number(quantity) > 0;
+
+        const complaintsGroupValid = [...complaintCheckboxes].some(
+          (checkbox) => checkbox.checked,
+        );
+
+        const otherComplaintChecked =
+          document.getElementById("other-complaint").checked;
+
+        let complaintDescriptionValid = true;
+
+        if (otherComplaintChecked) {
+          complaintDescriptionValid = complaintDescription.length >= 20;
+        }
+
+        const solutionsGroupValid = [...solutionRadios].some(
+          (radio) => radio.checked,
+        );
+
+        const otherSolutionChecked =
+          document.getElementById("other-solution").checked;
+
+        let solutionDescriptionValid = true;
+
+        if (otherSolutionChecked) {
+          solutionDescriptionValid = solutionDescription.length >= 20;
+        }
+
+        return {
+          "full-name": fullNameValid,
+          email: emailValid,
+          "order-no": orderNoValid,
+          "product-code": productCodeValid,
+          quantity: quantityValid,
+          "complaints-group": complaintsGroupValid,
+          "complaint-description": complaintDescriptionValid,
+          "solutions-group": solutionsGroupValid,
+          "solution-description": solutionDescriptionValid,
+        };
+      }
+
+      function isValid(validationResult) {
+        return Object.values(validationResult).every((value) => value === true);
+      }
+
+      function setBorderColor(element, valid) {
+        element.style.borderColor = valid ? "green" : "red";
+      }
+
+      function updateValidationUI() {
+        const result = validateForm();
+
+        setBorderColor(
+          document.getElementById("full-name"),
+          result["full-name"],
+        );
+
+        setBorderColor(document.getElementById("email"), result["email"]);
+
+        setBorderColor(document.getElementById("order-no"), result["order-no"]);
+
+        setBorderColor(
+          document.getElementById("product-code"),
+          result["product-code"],
+        );
+
+        setBorderColor(document.getElementById("quantity"), result["quantity"]);
+
+        setBorderColor(
+          document.getElementById("complaints-group"),
+          result["complaints-group"],
+        );
+
+        setBorderColor(
+          document.getElementById("solutions-group"),
+          result["solutions-group"],
+        );
+
+        setBorderColor(
+          document.getElementById("complaint-description"),
+          result["complaint-description"],
+        );
+
+        setBorderColor(
+          document.getElementById("solution-description"),
+          result["solution-description"],
+        );
+      }
+
+      /* INPUTS */
+
+      document
+        .getElementById("full-name")
+        .addEventListener("change", updateValidationUI);
+
+      document
+        .getElementById("email")
+        .addEventListener("change", updateValidationUI);
+
+      document
+        .getElementById("order-no")
+        .addEventListener("change", updateValidationUI);
+
+      document
+        .getElementById("product-code")
+        .addEventListener("change", updateValidationUI);
+
+      document
+        .getElementById("quantity")
+        .addEventListener("change", updateValidationUI);
+
+      /* CHECKBOXES */
+
+      document
+        .querySelectorAll("#complaints-group input[type='checkbox']")
+        .forEach((checkbox) => {
+          checkbox.addEventListener("change", updateValidationUI);
+        });
+
+      /* RADIOS */
+
+      document
+        .querySelectorAll("#solutions-group input[type='radio']")
+        .forEach((radio) => {
+          radio.addEventListener("change", updateValidationUI);
+        });
+
+      /* TEXTAREAS */
+
+      document
+        .getElementById("complaint-description")
+        .addEventListener("change", updateValidationUI);
+
+      document
+        .getElementById("solution-description")
+        .addEventListener("change", updateValidationUI);
+
+      /* SUBMIT */
+
+      form.addEventListener("submit", function (event) {
+        const validationResult = validateForm();
+
+        updateValidationUI();
+
+        if (!isValid(validationResult)) {
+          event.preventDefault();
+        }
+      });
+    </script>
+  </body>
+</html>

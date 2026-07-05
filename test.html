@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const shoppingList = { tomatoes: 4, apples: 10 };
+      for (const item in shoppingList) {
+        console.log(item);
+      }
+
+      const rows = 3;
+      const cols = 4;
+
+      const grid = Array.from({ length: rows }, () =>
+        Array.from({ length: cols }, () => 0),
+      );
+
+      console.log(grid);
+
+      const arr = new Array(5).fill(0);
+
+      arr.forEach((_, index) => {
+        console.log("Iteration:", index);
+      });
+    </script>
+  </body>
+</html>

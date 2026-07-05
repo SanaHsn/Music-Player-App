@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Implement a Spinal Case Converter</title>
+  </head>
+  <body>
+    <script>
+      function spinalCase(str) {
+        return str
+          .replace(/([a-z])([A-Z])/g, "$1 $2")
+          .replace(/[\s_.]+/g, " ")
+          .toLowerCase()
+          .trim()
+          .replace(/[\s]/g, "-");
+      }
+      console.log(spinalCase("                  thisIsSpinal.          Tap"));// this-is-spinal-tap
+    </script>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let email = "f**********p@example.com";
+      const e = "florianp@example.com";
+
+      console.log(e.indexOf("@"));
+      /* let email ="user@domain.org"; */
+      /* let email =apple.pie@example.com"; */
+      //   const asterisks = "*";
+
+      function maskEmail(email) {
+        return (
+          email.slice(0, 1) +
+          "*".repeat(email.indexOf("@") - 2) +
+          email.slice(email.indexOf("@") - 1)
+        );
+      }
+      console.log(maskEmail(email));
+    </script>
+    <h3>Pour ajouter des astérisques dans un email,</h3>
+    <p>
+      👉 On trouve l’index du @ avec indexOf("@"), puis on soustrait le nombre
+      de lettres que l’on souhaite garder (par exemple -2 ou -3). Cela permet de
+      calculer combien de caractères doivent être remplacés par des astérisques
+      *.
+    </p>
+    <p>
+      ✅ Exemple logique : nombre d'astérisques = indexOf("@") - lettres à
+      garder
+    </p>
+  </body>
+</html>

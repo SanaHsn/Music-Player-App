@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+
+        // 1. Qu’est-ce que le factoriel ?
+
+        // Le factoriel d’un nombre (noté n!) signifie :
+
+        // 👉 multiplier ce nombre par tous les nombres en dessous jusqu’à 1
+        
+        // 5! = 5 × 4 × 3 × 2 × 1 = 120
+
+      let num = 5;
+      function factorialCalculator(factorialNum) {
+        let result = 1;
+        for (let i = factorialNum; i > 0; --i) {
+          result *= i;
+        }
+        return result;
+      }
+      const factorial = factorialCalculator(num);
+      const resultMsg = `Factorial of ${num} is ${factorial}`;
+      console.log(resultMsg);
+    </script>
+  </body>
+</html>

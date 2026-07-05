@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Real Time Counter</title>
+    <link rel="stylesheet" href="rel.css" />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+      }
+      textarea {
+        padding: 10px;
+        font-size: 16px;
+      }
+      #counter {
+        margin-top: 10px;
+        font-size: 18px;
+      }
+      #input {
+        width: 300px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Real-Time Character Counter</h1>
+      <textarea
+        id="text-input"
+        rows="4"
+        cols="50"
+        placeholder="Type something..."
+      ></textarea>
+      <p id="char-count">Character Count: 0/50</p>
+    </main>
+
+    <script>
+      const input = document.getElementById("text-input");
+      const counter = document.getElementById("char-count");
+
+      input.addEventListener("input", () => {
+        let value = input.value;
+        let charLength = value.length;
+
+        // limiter à 50
+        if (charLength > 50) {
+          value = value.slice(0, 50);
+          input.value = value;
+          charLength = 50;
+        }
+
+        // mettre à jour le texte
+        counter.textContent = `Character Count: ${charLength}/50`;
+
+        // changer la couleur
+        if (charLength === 50) {
+          counter.style.color = "red";
+        } else {
+          counter.style.color = "black";
+        }
+      });
+    </script>
+  </body>
+</html>

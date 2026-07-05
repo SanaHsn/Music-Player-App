@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Implement a Range-Based LCM (Least Common Multiple) Calculator</title>
+  </head>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+        background-color: white;
+        color: black;
+
+    }
+    body.dark-mode {
+      background-color: black;
+      color: white;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+  <body>
+
+<canvas id="my-canvas" width="400" height="400"></canvas>
+
+
+    <script>
+        const canvas = document.getElementById('my-canvas');
+        const ctx = canvas.getContext('2d');
+    
+     console.log(ctx);
+        
+    
+      // “On génère les multiples du plus grand nombre et on garde le premier divisible par tous les nombres du range”
+      // 1. prendre le max [1, 5] => 5 + 5 = 10 + 5 = 15 + 5 = 20 + 5 = 25 + 5 = 30 + 5 = 35 + 5 = 40 + 5 = 45 + 5 = 50
+      // 2. tester ses multiples 5, 10, 15, 20, 25, 30, 35, 40, 45, 50..
+      // 3. vérifier le nombre qui sera diviser par  tous les nombres de la plage [1, 5] => 1, 2, 3, 4, 5
+      // 4. s’arrêter au premier qui marche
+
+      function smallestCommons(arr) {
+          const min = Math.min(...arr);
+          const max = Math.max(...arr);
+          let candidat = max;
+        //   creer un tableau de range de tous les nombres entre min et max
+          let range = [];
+          
+          for (let i = min; i <= max; i++) {
+              range.push(i);
+            }
+            
+            // ❗ Alors pourquoi while ?
+
+            // 👉 pas pour parcourir les objets
+
+            // 👉 mais pour tester plusieurs candidats
+        while (true) {
+          if (range.every((n) => candidat % n === 0)) {
+            return candidat;
+          }
+
+          candidat += max;
+        }
+      }
+
+      console.log(smallestCommons([3, 6])); // Output: 60
+      const originalArray = [{ id: 1 }, { id: 2 }, { id: 3 }];
+const filteredArray = originalArray.filter(item => item.id > 1);
+filteredArray[0].id = 4;
+console.log(originalArray); // Output: [{ id: 1 }, { id: 4 }, { id: 3 }]
+    </script>
+  </body>
+</html>

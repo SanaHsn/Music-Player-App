@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sum All Numbers Algorithm</title>
+  </head>
+  <body>
+    <script>
+      // SOLUTION PLUS COURTE:
+      function sumAll(arr) {
+        let sum = 0;
+        let min = Math.min(arr[0], arr[1]); //“donne-moi le plus petit de la liste”
+        let max = Math.max(arr[0], arr[1]); //“donne-moi le plus grand de la liste”
+        for (let i = min; i <= max; i++) {
+          sum += i;
+        }
+        return sum;
+      }
+      console.log(sumAll([1, 4])); // Output: 10
+      console.log(sumAll([4, 1])); // Output: 10
+
+      // SOLUTION PLUS LONGUE --- IGNORE ---
+      // function sumAll(arr) {
+        //   function sumAll(array) {
+        //     let sum = 0;
+        //     let start = array[0];
+        //     let end = array[1];
+        //     if (start < end) {
+        //       for (let i = start; i <= end; i++) {
+        //         sum += i;
+        //       }
+        //     } else {
+        //       for (let i = start; i >= end; i--) {
+        //         sum += i;
+        //       }
+        //     }
+
+        //     return sum;
+        //   }
+        //   console.log(sumAll([4, 1]));
+    </script>
+  </body>
+</html>

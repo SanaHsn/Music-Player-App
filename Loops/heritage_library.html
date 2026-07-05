@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Heritage Library Catalog</title>
+  </head>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0 auto;
+      max-width: 800px;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    h2 {
+      color: #555;
+      margin-top: 30px;
+    }
+
+    p {
+      margin-bottom: 15px;
+    }
+  </style>
+  <body> 
+ <!-- This is a story about how a library organizes its catalog using JavaScript functions and loops. Each chapter introduces a new function that helps the library manage its collection of books. -->
+    <main>
+      <h1>L’histoire de du catalogue de bibliothèque</h1>
+      <h2>Chapitre 1 — Les cartes brutes arrivent</h2>
+      <p>Des livres arrivent sous forme de cartes mal propres :</p>
+
+      <p>&quot;Title | Author | Year | Location&quot;</p>
+
+      <p>👉 Certaines sont incomplètes, sales, pas structurées.</p>
+
+      <h2>🧼 Chapitre 2 — Le nettoyeur (parseCard)</h2>
+
+      <p>Un employé spécial arrive : le parseur</p>
+
+      <p>Il prend chaque carte et fait :</p>
+
+      <p>coupe la string enlève les espaces transforme en objet propre</p>
+
+      <p>👉 Résultat :</p>
+
+      <p>{ title, author, year, location }</p>
+
+      <p>💡 Et s’il manque quelque chose → il met &quot;Unknown&quot;</p>
+
+      <h2>📦 Chapitre 3 — La bibliothèque organisée (parseCatalog)</h2>
+
+      <p>Maintenant, le parseur fait ça pour tous les livres.</p>
+
+      <p>👉 Résultat final :</p>
+
+      <p>catalog = [ {book1}, {book2}, {book3} ]</p>
+
+      <p>💡 C’est ta base de données propre.</p>
+
+      <h2>🔎 Chapitre 4 — Le chercheur (findByAuthor)</h2>
+
+      <p>Un visiteur arrive et dit :</p>
+
+      <p>“Je veux tous les livres de King”</p>
+
+      <p>Le système :</p>
+
+      <p>regarde chaque livre compare les auteurs garde ceux qui matchent</p>
+
+      <p>👉 Il repart avec une liste filtrée</p>
+
+      <h2>🏷️ Chapitre 5 — Le classificateur (groupByDecade)</h2>
+
+      <p>Un autre robot arrive :</p>
+
+      <p>“On va ranger par décennies”</p>
+
+      <p>Il regarde chaque livre :</p>
+
+      <p>1977 → “1970s” 2011 → “2010s”</p>
+
+      <p>👉 Et il crée des boîtes :</p>
+
+      <p>{ &quot;1970s&quot;: [...], &quot;2010s&quot;: [...] }</p>
+
+      <p>💡 Chaque boîte est créée seulement si nécessaire</p>
+
+      <h2>🖨️ Chapitre 6 — Le imprimeur (renderEntry)</h2>
+
+      <p>Un autre outil transforme un livre en fiche lisible :</p>
+
+      <p>
+        ------------------------- Title: Dune Author: Frank Herbert Year: 1965
+        Location: Shelf H3 -------------------------
+      </p>
+
+      <p>👉 C’est juste pour lire facilement</p>
+
+      <h2>🚨 Chapitre 7 — Le contrôleur qualité (validateEntry)</h2>
+
+      <p>Un inspecteur vérifie :</p>
+
+      <p>titre existe ? auteur existe ? année existe ?</p>
+
+      <p>👉 Sinon : ❌ rejeté</p>
+
+      <h2>📤 Chapitre 8 — L’exporteur (CSV / JSON)</h2>
+
+      <p>Deux options :</p>
+
+      <p>📄 JSON</p>
+
+      <p>👉 pour les machines</p>
+
+      <p>📊 CSV</p>
+
+      <p>👉 pour Excel / Google Sheets</p>
+
+      <p>Il transforme tout en fichiers exportables.</p>
+
+      <h2>📊 Chapitre 9 — Le statisticien</h2>
+
+      <p>Il regarde tout le catalogue et demande :</p>
+
+      <p>“Quelle est la plus ancienne année ?” “La plus récente ?”</p>
+
+      <p>👉 Il parcourt tout et garde :</p>
+
+      <p>le minimum le maximum</p>
+    </main>
+
+    <script>
+      const rawCatalogCards = [
+        "From a Buick 8 | King, Stephen | 2002 | Shelf K7",
+        "The Shining | King, Stephen | 1977 | Shelf K1",
+        "The Stand | King, Stephen | 1978 | Shelf K2",
+        "It | King, Stephen | 1986 | Shelf K3",
+        "Misery | King, Stephen | 1987 | Shelf K4",
+        "Do Androids Dream of Electric Sheep? | Dick, Philip K. | 1968 | Shelf D5",
+        "I, Robot | Asimov, Isaac | 1950 | Shelf A8",
+        "Foundation | Asimov, Isaac | 1951 | Shelf A9",
+        "Dune | Herbert, Frank | 1965 | Shelf H3",
+        "Neuromancer | Gibson, William | 1984 | Shelf G8",
+        "Snow Crash | Stephenson, Neal | 1992 | Shelf S6",
+        "The Martian | Weir, Andy | 2011 | Shelf W5",
+        "Ender's Game | Card, Orson Scott | 1985 | Shelf C2",
+        "The Hitchhiker's Guide to the Galaxy | Adams, Douglas | 1979 | Shelf A1",
+        "Ready Player One | Cline, Ernest | 2011 | Shelf C7",
+        "The Dark Tower: The Gunslinger | King, Stephen | 1982 | Shelf K5",
+        // edge cases: missing data
+        "Unknown Title |  | 1975 | Shelf X1",
+        "Mysterious Manuscript | Unknown Author |  | Shelf Z9",
+        "Ancient Scroll | Anonymous | 850 | ",
+      ];
+
+      // Parse a single catalog card into an object
+      function parseCard(rawString) {
+        const parts = rawString.split("|");
+        const trimmedParts = [];
+        for (let i = 0; i < parts.length; i++) {
+          trimmedParts.push(parts[i].trim());
+        }
+        const title = trimmedParts[0];
+        const author = trimmedParts[1];
+        const year = trimmedParts[2];
+        const location = trimmedParts[3];
+        return {
+          title: title || "Unknown",
+          author: author || "Unknown",
+          year: year ? parseInt(year) : "Unknown",
+          location: location || "Unknown",
+        };
+      } // console.log(parseCard(rawCatalogCards[0]));
+      //  { title: 'From a Buick 8', author: 'King, Stephen', year: 2002, location: 'Shelf K7' }
+
+      // Example usage: parse the first card in the raw catalog
+      function parseCatalog(rawCards) {
+        const catalog = [];
+        for (let i = 0; i < rawCards.length; i++) {
+          catalog.push(parseCard(rawCards[i]));
+        }
+        return catalog;
+      }
+
+      const catalog = parseCatalog(rawCatalogCards);
+
+      // Example usage: find all books by Stephen King. The search should be case-insensitive and should match any part of the author's name (e.g. "king" should match "Stephen King").
+      function findByAuthor(catalog, author) {
+        const searchTerm = author.toLowerCase();
+        const results = [];
+        for (let i = 0; i < catalog.length; i++) {
+          if (catalog[i].author.toLowerCase().includes(searchTerm)) {
+            results.push(catalog[i]);
+          }
+        }
+        return results;
+      }
+
+      // Example usage: find all books by Stephen King
+      const kingBooks = findByAuthor(catalog, "king");
+      console.log(kingBooks.length);
+      for (let i = 0; i < kingBooks.length; i++) {
+        console.log(`${kingBooks[i].title} (${kingBooks[i].year})`);
+      }
+
+      // Bonus: group books by decade. Books with an unknown year should be grouped under "Unknown". The output should be an object where the keys are the decade (e.g. "1970s") and the values are arrays of books published in that decade.
+      function groupByDecade(catalog) {
+        const grouped = {};
+        for (let i = 0; i < catalog.length; i++) {
+          const book = catalog[i];
+          if (book.year === "Unknown") {
+            if (!grouped["Unknown"]) {
+              grouped["Unknown"] = [];
+            }
+            grouped["Unknown"].push(book);
+            continue;
+          }
+          const decade = Math.floor(book.year / 10) * 10;
+          const decadeKey = `${decade}s`;
+          // Diviser par 10 → enlève le dernier chiffre: 1977 → 197.7 → 197 → 1970 → "1970s"
+          // floor → coupe les décimales
+          // ×10 → remet un “0” à la fin
+          if (!grouped[decadeKey]) {
+            grouped[decadeKey] = [];
+          }
+          grouped[decadeKey].push(book);
+        }
+        return grouped;
+      }
+      const byDecade = groupByDecade(catalog);
+      console.log(byDecade);
+
+      // Bonus: render a catalog entry as a formatted string with the title, author, year, and location. If any of these fields are missing or "Unknown", indicate that in the output.
+      function renderEntry(entry) {
+        const title = entry.title || "Unknown";
+        const author = entry.author || "Unknown";
+        const year = entry.year || "Unknown";
+        const location = entry.location || "Unknown";
+        return `${"-".repeat(25)}
+            Title: ${title}
+            Author: ${author}
+            Year: ${year}
+            Location: ${location}
+            ${"-".repeat(25)}`;
+      }
+
+      console.log(renderEntry(catalog[0]));
+
+      // Bonus: validate entries. An entry is valid if it has a title, author, year, and location that are not empty or "Unknown".
+      function validateEntry(entry) {
+        let isValid = true;
+        if (!("title" in entry) || !entry.title || entry.title === "Unknown") {
+          isValid = false;
+        }
+        if (
+          !("author" in entry) ||
+          !entry.author ||
+          entry.author === "Unknown"
+        ) {
+          isValid = false;
+        }
+        if (!("year" in entry) || !entry.year || entry.year === "Unknown") {
+          isValid = false;
+        }
+        if (
+          !("location" in entry) ||
+          !entry.location ||
+          entry.location === "Unknown"
+        ) {
+          isValid = false;
+        }
+        return isValid;
+      }
+
+      console.log(validateEntry(catalog[0]));
+      console.log(validateEntry(catalog[16]));
+
+      function exportToJSON(catalog) {
+        return JSON.stringify(catalog, null, 2);
+      }
+
+      function exportToCSV(catalog) {
+        const header = "Title,Author,Year,Location";
+        const rows = [];
+        for (let i = 0; i < catalog.length; i++) {
+          const entry = catalog[i];
+          rows.push(
+            `"${entry.title}","${entry.author}",${entry.year},"${entry.location}"`,
+          );
+        }
+        let csv = header;
+        for (let i = 0; i < rows.length; i++) {
+          csv = csv + "\n" + rows[i];
+        }
+        return csv;
+      }
+
+      console.log(exportToCSV(catalog));
+
+      console.log(catalog.length);
+      console.log(Object.keys(byDecade).length);
+
+      let oldestYear = Infinity;
+      let newestYear = 0;
+      for (let i = 0; i < catalog.length; i++) {
+        const entry = catalog[i];
+        const year = entry.year;
+        if (year === "Unknown") {
+          continue;
+        }
+        if (year < oldestYear) {
+          oldestYear = year;
+        }
+        if (year > newestYear) {
+          newestYear = year;
+        }
+      }
+      console.log(oldestYear);
+      console.log(newestYear);
+    </script>
+  </body>
+</html>

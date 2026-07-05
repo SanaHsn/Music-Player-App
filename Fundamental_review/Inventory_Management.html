@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+        
+      const inventory = [];
+
+// Find Product Index
+      function findProductIndex(name) {
+        let nameLowerCase = name.toLowerCase();
+        for (let i = 0; i < inventory.length; i++) {
+          inventory[i].name.toLowerCase();
+          if (inventory[i].name === nameLowerCase) {
+            return i;
+          }
+        }
+        return -1;
+      }
+      console.log(findProductIndex("SaNAe"));
+
+// Add Product
+      function addProduct(product) {
+        let nameLowerCase = product.name.toLowerCase();
+        // utiliser la fonction findProductIndex() pour trouver l’index ✅
+        let index = findProductIndex(nameLowerCase);
+
+        if (index !== -1) {
+          inventory[index].quantity += product.quantity;
+          console.log(nameLowerCase + " quantity updated");
+        } else {
+          inventory.push({ name: nameLowerCase, quantity: product.quantity });
+          console.log(nameLowerCase + " added to inventory");
+        }
+        return;
+      }
+      console.log(addProduct({ name: "FLOUR", quantity: 5 }));
+
+// Remove Product
+      function removeProduct(product, quantity) {
+        let nameLowerCase = product.toLowerCase();
+        let index = findProductIndex(nameLowerCase);
+
+        if (index === -1) {
+          console.log(nameLowerCase + " not found");
+          return;
+        } else if (quantity > inventory[index].quantity) {
+          console.log(
+            "Not enough " +
+              nameLowerCase +
+              " available, remaining pieces: " +
+              inventory[index].quantity,
+          );
+        } else {
+          inventory[index].quantity -= quantity;
+
+          if (inventory[index].quantity === 0) {
+            inventory.splice(index, 1);
+            return;
+          }
+          console.log(
+            "Remaining " +
+              nameLowerCase +
+              " pieces: " +
+              inventory[index].quantity,
+          );
+        }
+      }
+
+      removeProduct("FLOUR", 5);
+
+      console.log(inventory);
+    </script>
+  </body>
+</html>

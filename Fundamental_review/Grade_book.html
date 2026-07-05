@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function getAverage(array) {
+        // Sans la ligne suivante le tableau retourne NaN s'il est vide
+        if (array.length === 0) return 0;
+
+        let average = 0;
+
+        for (let i = 0; i < array.length; i++) {
+          average += array[i];
+        }
+        return average / array.length;
+      }
+      console.log(getAverage([92, 88, 12, 77, 57, 100, 67, 38, 97, 89]));
+
+      function getGrade(score) {
+        //   Si je traites un seul élément → pas de boucle
+        if (score === 100) return "A+";
+        if (score >= 90) return "A";
+        // Ca sert a rien d'ecrire (score >= 90 && score <= 99) car le rest est deja filtrés
+        if (score >= 80) return "B";
+        if (score >= 70) return "C";
+        if (score >= 60) return "D";
+        return "F";
+      }
+      console.log(getGrade(100));
+
+      function hasPassingGrade(score) {
+        // J'ai appelé la fonction getGrade() pour récupérer son résultat
+        let passingGrade = getGrade(score);
+
+        if (passingGrade === "F") {
+          return false;
+        } else {
+          return true;
+        }
+      }
+      console.log(hasPassingGrade(2)); // false
+      console.log(hasPassingGrade(75)); // true
+      console.log(hasPassingGrade(95)); // true
+
+      // SOLUTION PLUS COURTE:
+
+      // function hasPassingGrade(score){
+      //     return getGrade(score) !== 'F';
+      //   }
+
+      //   getGrade(score) retourne la note
+
+      //   !== 'F' vérifie si ce n’est pas un échec
+
+      //   Résultat = true ou false directement
+
+      function studentMsg(arrayScores, studentGrade) {
+        let average = getAverage(arrayScores);
+        let grade = getGrade(studentScore);
+          return `Class average: ${average}. Your grade: ${grade}. You ${grade !== 'F' ? 'passed' : 'failed'} the course.`;
+
+        // if (grade !== "F") {
+        //   return `Class average: ${average}. Your grade: ${grade}. You passed the course.`;
+        // } else {
+        //   return `Class average: ${average}. Your grade: ${grade}. You failed the course.`;
+        // }
+      }
+      console.log(studentMsg([56, 23, 89, 42, 75, 11, 68, 34, 91, 19], 100));
+    </script>
+  </body>
+</html>

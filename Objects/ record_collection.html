@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Record Collection</title>
+  </head>
+  <body>
+    <script>
+      const recordCollection = {
+        2548: {
+          albumTitle: "Slippery When Wet",
+          artist: "Bon Jovi",
+          tracks: ["Let It Rock", "You Give Love a Bad Name"],
+        },
+        2468: {
+          albumTitle: "1999",
+          artist: "Prince",
+          tracks: ["1999", "Little Red Corvette"],
+        },
+        1245: {
+          artist: "Robert Palmer",
+          tracks: [],
+        },
+        5439: {
+          albumTitle: "ABBA Gold",
+        },
+      };
+      function updateRecords(records, id, prop, value) {
+        if (value === "") {
+          delete records[id][prop];
+        } else if (prop === "tracks") {
+          records[id][prop] = records[id][prop] || [];
+          records[id][prop].push(value);
+        } else {
+          records[id][prop] = value;
+        }
+
+        return records;
+      }
+      const updated = updateRecords(recordCollection, 1245, "tracks", "Song 1");
+      const updated2 = updateRecords(recordCollection, 1245, "tracks", "Song 2");
+      const updated3 = updateRecords(recordCollection, 5439, "tracks", "Song 3");
+      console.log(updated);
+      /*  Pourquoi on écrit parfois ça ?
+
+        En vrai, on ne l’écrit presque jamais seul.
+
+        Mais on utilise cette structure dans des cas comme :
+
+        records[id][prop] = records[id][prop] || [];
+
+        Là, ça veut dire :
+
+        👉 Si la valeur existe → garde-la
+        👉 Sinon → mets un tableau vide */
+    </script>
+  </body>
+</html>

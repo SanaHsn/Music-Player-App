@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function frankenSplice(array1, array2, index) {
+        let mergeArrays = array2
+          .slice(0, index)
+          .concat(array1)
+          .concat(array2.slice(index));
+
+        return mergeArrays;
+      }
+      console.log(frankenSplice([1, 2], ["a", "b", "c", "d"], 3));
+      // Resultat :  [ 'a', 'b', 'c', 1, 2, 'd' ]
+
+      // Deuxieme solution
+
+      /* function frankenSplice(array1, array2, index) {
+        let newArray2 = array2.slice();
+
+        newArray2.splice(index, 0, ...array1);
+        // ...array1 = transforme [1,2] en 1, 2
+
+        return newArray2;
+      }
+      console.log(frankenSplice([1, 2, 3], [4, 5], 1)); */
+
+      //   Solution avec Boucle
+
+     /*  for (let i = 0; i < array1.length; i++) {
+        newArray.splice(index + i, 0, array1[i]);
+      } */
+     
+    </script>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Build an All-True Property Validator</title>
+  </head>
+  <body>
+    <script>
+      function truthCheck(collection, pre) {
+        return collection.every(obj => obj.hasOwnProperty(pre) && obj[pre])
+        // return collection.every((obj) => obj[pre]); 
+        //cet version marche mais elle n'est pas robuste, car si la propriété existe mais a une valeur falsy (comme une chaîne vide, 0, false, null ou undefined), elle renverra false même si la propriété existe.
+      }
+
+    // 💡 version plus robuste
+
+    // 👉 pour être sûre que la propriété existe :
+
+    // collection.every(obj => obj.hasOwnProperty(pre) && obj[pre])
+
+      console.log(
+        truthCheck(
+          [
+            { name: "Quincy", role: "Founder", isBot: true },
+            { name: "Naomi", role: "", isBot: true },
+            { name: "Camperbot", role: "Bot", isBot: true },
+          ],
+          "isBot",
+        ),
+      ); // Output: true
+    </script>
+  </body>
+</html>

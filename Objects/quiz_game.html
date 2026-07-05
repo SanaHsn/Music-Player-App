@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const questions = [
+        {
+          category: "devinette",
+          question: "What is her name?",
+          choices: ["Sanae", "Ahlam", "Ghizlane"],
+          answer: "Sanae",
+        },
+        {
+          category: "math",
+          question: "What is 2 + 2?",
+          choices: ["3", "4", "5"],
+          answer: "4",
+        },
+        {
+          category: "science",
+          question: "What color is the sky?",
+          choices: ["Blue", "Green", "Red"],
+          answer: "Blue",
+        },
+        {
+          category: "animals",
+          question: "Which animal barks?",
+          choices: ["Cat", "Dog", "Bird"],
+          answer: "Dog",
+        },
+        {
+          category: "geography",
+          question: "Which planet do we live on?",
+          choices: ["Mars", "Earth", "Venus"],
+          answer: "Earth",
+        },
+      ];
+
+      function getRandomQuestion(RandomQuestion) {
+        return RandomQuestion[Math.floor(Math.random() * RandomQuestion.length)];
+      }
+
+      function getRandomComputerChoice(randomComputerChoice) {
+        return randomComputerChoice[
+          Math.floor(Math.random() * randomComputerChoice.length)
+        ];
+      }
+
+      function getResults(question, choice) {
+        if (choice === question.answer) {
+          return "The computer's choice is correct!";
+        } else {
+          return (
+            "The computer's choice is wrong. The correct answer is: " +
+            question.answer
+          );
+        }
+      }
+      const randomQuestion = getRandomQuestion(questions);
+      console.log(randomQuestion);
+
+      const computerChoice = getRandomComputerChoice(randomQuestion.choices);
+      console.log( "Le choix : " + computerChoice);
+
+      console.log(getResults(randomQuestion, computerChoice));
+    </script>
+  </body>
+</html>

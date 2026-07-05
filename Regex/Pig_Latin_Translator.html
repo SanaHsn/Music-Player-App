@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Implement a Pig Latin Translator</title>
+  </head>
+  <body>
+    <script>
+      function translatePigLatin(str) {
+        const vowelsRegex = /^[aeiou]/i; // ^ indicates the start of the string, [aeiou] matches any vowel, and i makes it case-insensitive
+
+        if (vowelsRegex.test(str)) {
+          return str + "way";
+        }
+        const firstVowel = str.search(/[aeiou]/); // search returns the index of the first match, or -1 if not found
+        if (firstVowel === -1) {
+          return str + "ay";
+        }
+        return str.slice(firstVowel) + str.slice(0, firstVowel) + "ay"; // slice extracts parts of the string: from the first vowel to the end, and from the start to the first vowel, then concatenates them with "ay"
+      }
+
+      console.log(translatePigLatin("algorithm"));// algorithmway
+      console.log(translatePigLatin("glove"));// oveglay
+      console.log(translatePigLatin("rhythm")); // rhythmay
+    </script>
+  </body>
+</html>

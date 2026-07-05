@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function findLongestWordLength(sentence) {
+        let str = sentence.split(" ");
+        console.log(str); // ["The", "quick", "brown", "fox", "jumped", "over", "the", "lazy", "dog"]
+        let longestStr = 0;
+        for (let i = 0; i < str.length; ++i) {
+          if (str[i].length > longestStr) {
+            longestStr = str[i].length;
+          }
+          console.log(longestStr); // 3, 5, 5, 3, 6, 4, 3, 4, 3
+        }
+        return longestStr;
+      }
+
+      console.log(
+        " Result : " +
+          findLongestWordLength("The quick brown fox jumped over the lazy dog"),
+      ); // 6
+    </script>
+  </body>
+</html>

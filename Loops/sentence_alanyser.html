@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function getVowelCount(sentence) {
+        const vowels = "aeiou";
+        let count = 0;
+
+        for (const char of sentence.toLowerCase()) {
+          if (vowels.includes(char)) {
+            count++;
+          }
+        }
+        return count;
+      }
+
+      const vowelCount = getVowelCount("Apples are tasty fruits");
+      console.log(`Vowel Count: ${vowelCount}`);
+
+      function getConsonantCount(sentence) {
+        const consonants = "bcdfghjklmnpqrstvwxyz";
+        let count = 0;
+
+        for (const char of sentence.toLowerCase()) {
+          if (consonants.includes(char)) {
+            count++;
+          }
+        }
+        return count;
+      }
+
+      const consonantCount = getConsonantCount("Coding is fun");
+      console.log(`Consonant Count: ${consonantCount}`);
+
+      function getPunctuationCount(sentence) {
+        const punctuations = ".,!?;:-()[]{}\"'–";
+        let count = 0;
+
+        for (const char of sentence) {
+          if (punctuations.includes(char)) {
+            count++;
+          }
+        }
+        return count;
+      }
+
+      const punctuationCount = getPunctuationCount("WHAT?!?!?!?!?");
+      console.log(`Punctuation Count: ${punctuationCount}`);
+
+      function getWordCount(sentence) {
+        if (sentence.trim() === "") {
+          return 0;
+        }
+
+        const words = sentence.trim().split(" ");
+        let count = 0;
+
+        for (const word of words) {
+          if (word !== "") {
+            count++;
+          }
+        }
+
+        return count;
+      }
+
+      const wordCount = getWordCount("I love freeCodeCamp");
+      console.log(`Word Count: ${wordCount}`);
+
+      /* 
+      🧠 1️⃣ L’objectif du code
+
+        👉 Compter le nombre de mots dans une phrase.
+
+        🔍 2️⃣ Le début : gérer les cas spéciaux
+        if (sentence.trim() === "") {
+        return 0;
+        }
+        👉 Ce que ça veut dire
+
+        sentence.trim()
+        → enlève les espaces au début et à la fin
+
+        === ""
+        → vérifie si la phrase est vide
+
+        💡 Exemples
+        Input	trim()	Résultat
+        ""	""	true
+        " "	""	true
+        "hello"	"hello"	false
+        🎯 Donc :
+
+        👉 Si la phrase ne contient aucun mot réel
+
+        return 0;
+        ❗ Pourquoi c’est IMPORTANT ?
+
+        Sans ça :
+
+        getWordCount("   ")
+
+        👉 ton code compterait les espaces → faux résultat ❌
+
+        🧠 3️⃣ Le compteur
+        let count = 0;
+
+        👉 Il va compter les espaces
+
+        🔁 4️⃣ La boucle
+        for (let char of sentence)
+
+        👉 On lit la phrase caractère par caractère
+
+        🔍 5️⃣ Le if dans la boucle
+        if (char === " ") {
+        count++;
+        }
+
+        👉 On demande :
+
+        “Est-ce que ce caractère est un espace ?”
+
+        ✔️ Si oui → on ajoute 1
+
+        💡 Exemple
+
+        Phrase :
+
+        "Coding is fun"
+
+        Espaces :
+
+        entre "Coding" et "is"
+
+        entre "is" et "fun"
+
+        👉 count = 2
+
+        🧠 6️⃣ Le retour final
+        return count + 1;
+
+        👉 Pourquoi + 1 ?
+
+        Parce que :
+
+        Espaces	Mots
+        0	1
+        1	2
+        2	3
+
+        👉 Donc :
+
+        mots = espaces + 1
+        ⚠️ 7️⃣ Pourquoi le if du début est indispensable
+
+        Sans ça :
+
+        "   "
+
+        👉 espaces = 3
+        👉 résultat = 4 ❌
+
+        Avec le if :
+
+        👉 trim → ""
+        👉 return 0 ✅
+       */
+    </script>
+  </body>
+</html>

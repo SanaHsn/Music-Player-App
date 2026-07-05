@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      console.log("Grocery shopping list");
+
+      const shoppingList = [];
+
+      console.log("It will be nice to have some fruit to eat.");
+
+      shoppingList.push("Apples");
+
+      function getShoppingListMsg(arr) {
+        return `Current Shopping List: ${arr}`;
+      }
+      /* Version un peu plus professionnelle
+
+        Les développeurs écrivent souvent :
+
+        function getShoppingListMsg(arr) {
+        return `Current Shopping List: ${arr.join(", ")}`;
+        } */
+
+      console.log(getShoppingListMsg(shoppingList));
+
+      shoppingList.push("Grapes");
+      console.log(getShoppingListMsg(shoppingList));
+
+      console.log("It looks like we need to get some cooking oil.");
+
+      shoppingList.unshift("Vegetable Oil");
+      console.log(getShoppingListMsg(shoppingList));
+
+      shoppingList.push("Popcorn", "Beef Jerky", "Potato Chips");
+      console.log(getShoppingListMsg(shoppingList));
+
+      console.log("This looks like too much junk food.");
+
+      shoppingList.pop();
+      console.log(getShoppingListMsg(shoppingList));
+
+      console.log("It might be nice to get a dessert.");
+
+      shoppingList.unshift("Chocolate Cake");
+      console.log(getShoppingListMsg(shoppingList));
+
+      console.log(
+        "On second thought, maybe we should be more health conscious.",
+      );
+
+      shoppingList.shift();
+      shoppingList[0] = "Canola Oil";
+      console.log(getShoppingListMsg(shoppingList));
+
+
+      /* 3️⃣ Comment faire sans fonction
+
+        Si tu n'utilises pas de fonction, tu dois écrire directement le message à chaque fois.
+
+        Exemple :
+
+        console.log(`Current Shopping List: ${shoppingList}`);
+
+        Donc ton code deviendrait :
+
+        console.log("Grocery shopping list");
+
+        const shoppingList = [];
+
+        console.log("It will be nice to have some fruit to eat.");
+
+        shoppingList.push("Apples");
+
+        console.log(`Current Shopping List: ${shoppingList}`);
+
+        shoppingList.push("Grapes");
+        console.log(`Current Shopping List: ${shoppingList}`);
+
+        console.log("It looks like we need to get some cooking oil.");
+
+        shoppingList.unshift("Vegetable Oil");
+        console.log(`Current Shopping List: ${shoppingList}`); */
+    </script>
+  </body>
+</html>

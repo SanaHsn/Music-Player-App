@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Palindrome Checker</title>
+    <link reel="stylesheet" href="styles.css" />
+    <style>
+      body {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+      }
+      .container_input {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        width: 300px;
+        height: 150px;
+        border-radius: 15px;
+        border: 2px solid black;
+        outline: none;
+      }
+      input {
+        border: none;
+        border-bottom: 2px solid black;
+        width: 200px;
+      }
+      #result {
+        margin-top: 20px;
+        font-size: 1.5rem;
+        color: red;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Is it a Palindrome?</h1>
+    </header>
+    <main>
+      <div class="container_input">
+        <input id="text-input" />
+        <button id="check-btn">Check</button>
+      </div>
+      <div>
+        <span id="result"></span>
+      </div>
+    </main>
+    <script>
+      const checkBtn = document.getElementById("check-btn");
+      const textInput = document.getElementById("text-input");
+      const result = document.getElementById("result");
+
+      checkBtn.addEventListener("click", () => {
+        const originalValue = textInput.value;
+
+        if (originalValue === "") {
+          alert("Please input a value");
+          return;
+        }
+
+        const cleaned = originalValue.toLowerCase().replace(/[^a-z0-9]/gi, "");
+
+        const reversed = cleaned.split("").reverse().join("");
+
+        result.textContent =
+          cleaned === reversed
+            ? `${originalValue} is a palindrome.`
+            : `${originalValue} is not a palindrome.`;
+      });
+    </script>
+  </body>
+</html>

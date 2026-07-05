@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Confirm Ending Tools</title>
+  </head>
+  <body>
+    <script>
+      function confirmEnding(checkStr, againstStr) {
+        if (
+          checkStr.slice(checkStr.length - againstStr.length) === againstStr
+        ) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      console.log(confirmEnding("He has to give me a new name", "name"));
+     
+        console.log(confirmEnding("Open sesame", "same"));
+        console.log(confirmEnding("Open sesame", "pen"));
+        console.log(confirmEnding("Open sesame", "game"));
+        // Resultat : true, true, false, false
+    </script>
+  </body>
+</html>

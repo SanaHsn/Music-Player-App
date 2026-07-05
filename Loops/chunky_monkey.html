@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <p>i = 0 → on commence au début</p>
+
+    <p>i < array.length → tant qu’on n’a pas fini</p>
+
+    <p>i += num → on avance par saut de num</p>
+    <pre>
+      Découper le tableau array.slice(i, i + num) 
+      👉 Ça prend une partie du tableau 
+      
+      🔸 Exemple : array = ["a", "b", "c", "d"] 
+      Tour 1 : i = 0 slice(0,2)
+        👉 donne : ["a", "b"]
+
+    Tour 2 : i = 2 slice(2, 4) 
+        👉 donne : ["c", "d"]
+    </pre>
+    <script>
+      function chunkArrayInGroups(array, num) {
+        const chunks = [];
+
+        for (let i = 0; i < array.length; i += num) {
+          chunks.push(array.slice(i, i + num));
+        }
+
+        return chunks;
+      }
+      console.log(chunkArrayInGroups(["a", "b", "c", "d"], 2));
+    </script>
+  </body>
+</html>

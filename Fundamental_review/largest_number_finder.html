@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function largestOfAll(array) {
+        let lagestArray = [];
+
+        for (let index = 0; index < array.length; index++) {
+            // je crée une variable mémoire
+            // pour chaque élément
+          let max = array[index][0];
+
+          for (let j = 0; j < array[index].length; j++) {
+            console.log(array[index][j]);
+
+            // je compare / je mets à jour la mémoire
+            if (array[index][j] > max) {
+              max = array[index][j];
+            }
+          }
+          // à la fin → j’utilise cette mémoire
+          lagestArray.push(max);
+        }
+        return lagestArray;
+      }
+      console.log(
+        largestOfAll([
+          [4, 5, 1, 3],
+          [13, 27, 18, 26],
+          [32, 35, 37, 39],
+          [1000, 1001, 857, 1],
+        ]),
+      );
+    </script>
+    
+
+
+
+  </body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTML Entity Converter</title>
+  </head>
+  <body>
+    <script>
+      // SOLUTION PLUS COURTE EST PROPRE
+      function convertHTML(str) {
+        let result = "";
+        const entities = {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&apos;",
+        };
+
+        for (let i = 0; i < str.length; i++) {
+          let char = str[i];
+          // si existe → remplace
+          // sinon → garde le caractère
+          result += entities[char] || char;
+          console.log("Accéder a la valeur d’un objet:", entities[char]);
+          //   if (entities[char]) {
+          //     result += entities[char];
+          //   } else {
+          //     result += char;
+          //   }
+        }
+        return result;
+      }
+      console.log(convertHTML("Hamburgers < Pizza < Tacos"));
+      console.log(convertHTML("Dolce & Gabbana"));
+      // Resultat : Dolce &amp; Gabbana
+
+      // SOLUTION PLUS LONGUE --- IGNORE ---
+      function convertHTML(str) {
+        let result = "";
+
+        for (let i = 0; i < str.length; i++) {
+          let char = str[i];
+
+          if (char === "&") {
+            result += "&amp;";
+          } else if (char === "<") {
+            result += "&lt;";
+          } else if (char === ">") {
+            result += "&gt;";
+          } else if (char === '"') {
+            result += "&quot;";
+          } else if (char === "'") {
+            result += "&apos;";
+          } else {
+            result += char;
+          }
+        }
+
+        return result;
+      }
+    </script>
+  </body>
+</html>

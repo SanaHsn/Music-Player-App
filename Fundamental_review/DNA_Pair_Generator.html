@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DNA Pair Generator</title>
+  </head>
+  <body>
+    <script>
+      // SOLUTION PLUS COURTE:
+      // J'ai créé une fonction "pairElement" qui prend une chaîne de caractères en entrée
+      // J'ai créé un objet "pairs" pour stocker les paires de bases
+      function pairElement(str) {
+        const pairs = {
+          A: "T",
+          T: "A",
+          C: "G",
+          G: "C",
+        };
+
+        let result = [];
+
+        for (let i = 0; i < str.length; i++) {
+          let base = str[i];
+          result.push([base, pairs[base]]);
+          // J'ai utilisé la notation par crochets pour accéder à la valeur de l'objet "pairs" en utilisant la variable "base" comme clé
+          console.log( "Accéder a la valeur d’un objet:", pairs[base] );
+          // pairs[base] = pairs["A"] = "T"
+        }
+
+        return result;
+      }
+
+      console.log(pairElement("ATCG"));
+      // Resultat : [ [ 'A', 'T' ], [ 'T', 'A' ], [ 'C', 'G' ], [ 'G', 'C' ] ]
+
+      // MA SOLUTION PLUS LONGUE:
+      function pairElement(element) {
+        let array = [];
+        for (let i = 0; i < element.length; i++) {
+          let base = element[i];
+          if (base === "A") {
+            let paire = ["A", "T"];
+            array.push(paire);
+          } else if (base === "T") {
+            let paire = ["T", "A"];
+            array.push(paire);
+          } else if (base === "C") {
+            let paire = ["C", "G"];
+            array.push(paire);
+          } else if (base === "G") {
+            let paire = ["G", "C"];
+            array.push(paire);
+          }
+        }
+        return array;
+      }
+      console.log(pairElement("ATCGA"));
+    </script>
+  </body>
+</html>

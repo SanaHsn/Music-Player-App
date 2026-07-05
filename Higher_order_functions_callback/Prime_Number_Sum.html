@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Build a Prime Number Sum Calculator</title>
+  </head>
+  <body>
+    <script>
+        // Créez une fonction qui prend un nombre entier comme argument et renvoie la somme de tous les nombres premiers inférieurs ou égaux à ce nombre.
+        // Un nombre premier est un nombre entier supérieur à 1 qui n'est divisible que par 1 et lui-même.
+        // 2 → premier ✅
+        // 3 → premier ✅
+        // 4 → divisible par 2 ❌
+        // 5 → premier ✅
+        // 6 → divisible par 2 et 3 ❌
+        // 7 → premier ✅
+        // 8 → divisible par 2 ❌
+        // 9 → divisible par 3 ❌
+        // 10 → divisible par 2 et 5 ❌
+        // Par exemple, si le nombre est 10, la fonction doit renvoyer 17 (2 + 3 + 5 + 7 = 17).
+        // La fonction doit être capable de gérer les cas où le nombre est inférieur à 2, auquel cas elle doit renvoyer 0.
+        // Voici une implémentation de la fonction sumPrimes qui répond à ces exigences :
+        // La fonction sumPrimes prend un nombre entier num en argument
+        // Si num est inférieur à 2, la fonction retourne 0, car il n'y a pas de nombres premiers inférieurs ou égaux à 1
+        // La fonction isPrime est définie pour vérifier si un nombre n est premier
+        // La fonction utilise Array.from pour créer un tableau de nombres de 1 à num,
+        // puis filtre ce tableau pour ne conserver que les nombres premiers (n >= 2 et isPrime(n) est vrai)
+        // Enfin, la fonction utilise reduce pour calculer la somme de tous les nombres premiers filtrés, en commençant avec une somme initiale de 0
+
+      function sumPrimes(num) {
+        if (num < 2) return 0;
+
+        const isPrime = (n) => {
+          for (let i = 2; i < n; i++) {
+            if (n % i === 0) return false;
+          }
+          return true;
+        };
+
+        return Array.from({ length: num }, (_, i) => i + 1)
+          .filter((n) => n >= 2 && isPrime(n))
+          .reduce((sum, n) => sum + n, 0);
+      }
+      console.log(sumPrimes(10)); // Output: 17
+    </script>
+  </body>
+</html>

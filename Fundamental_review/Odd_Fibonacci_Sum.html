@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Odd Fibonacci Sum Calculator</title>
+  </head>
+  <body>
+    <script>
+      function sumFibs(num) {
+        let a = 0;
+        let b = 1;
+        let sum = 0;
+
+        while (b <= num) {
+          console.log(b);
+          if (b % 2 !== 0) {
+            sum += b;
+          }
+
+          let next = a + b;
+          a = b;
+          b = next;
+        }
+
+        return sum;
+      }
+
+      console.log(sumFibs(1000));
+      // Resultat : 1785
+    </script>
+    .
+
+    <!-- 🔹 Étape 1
+    b = 1 (≤ 10 ✅)
+    Vérifier si impair : 1 % 2 !== 0 → vrai ✅
+    Addition à la somme : sum = 0 + 1 = 1
+    Calcul du prochain Fibonacci : next = a + b = 0 + 1 = 1
+    Avancer les nombres :
+    a = b = 1
+    b = next = 1
+    a=1, b=1, sum=1
+    
+    🔹 Étape 2
+    b = 1 (≤ 10 ✅)
+    Impair : 1 % 2 !== 0 → vrai ✅
+    Addition à la somme : sum = 1 + 1 = 2
+    Calcul du prochain Fibonacci : next = a + b = 1 + 1 = 2
+    Avancer :
+    a = b = 1
+    b = next = 2
+    a=1, b=2, sum=2
+
+    🔹 Étape 3
+    b = 2 (≤ 10 ✅)
+    Impair ? 2 % 2 !== 0 → faux ❌ (on n’ajoute rien)
+    Calcul prochain Fibonacci : next = a + b = 1 + 2 = 3
+    Avancer :
+    a = b = 2
+    b = next = 3
+    a=2, b=3, sum=2
+
+    🔹 Étape 4
+    b = 3 (≤ 10 ✅)
+    Impair : 3 % 2 !== 0 → vrai ✅
+    Addition : sum = 2 + 3 = 5
+    Calcul prochain Fibonacci : next = a + b = 2 + 3 = 5
+    Avancer :
+    a = b = 3
+    b = next = 5
+    a=3, b=5, sum=5
+    
+    🔹 Étape 5
+    b = 5 (≤ 10 ✅)
+    Impair : 5 % 2 !== 0 → vrai ✅
+    Addition : sum = 5 + 5 = 10
+    Calcul prochain Fibonacci : next = a + b = 3 + 5 = 8
+    Avancer :
+    a = b = 5
+    b = next = 8
+    a=5, b=8, sum=10
+
+    🔹 Étape 6
+    b = 8 (≤ 10 ✅)
+    Impair ? 8 % 2 !== 0 → faux ❌ (on n’ajoute rien)
+    Calcul prochain Fibonacci : next = a + b = 5 + 8 = 13
+    Avancer :
+    a = b = 8
+    b = next = 13
+    a=8, b=13, sum=10
+
+    🔹 Étape 7
+    b = 13 (> 10 ❌)
+    La boucle s’arrête
+    
+    ✅ Résultat final
+    sum = 10 -->
+  </body>
+</html>

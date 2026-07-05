@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create a Deep Flattening Tool</title>
+  </head>
+  <body>
+    <script>
+        // Créez une fonction qui aplatit un tableau de n'importe quelle profondeur.(Transformer un tableau “imbriqué” en tableau simple)
+        // 1er niveau (appel principal)
+        // flatten([1, 2, [3, 4, [6, 7, 8]]])
+
+        // 👉 on lit élément par élément :
+
+        // 1 → OK
+        // 2 → OK
+        // [3,4,[6,7,8]] → ⚠️ tableau → appel récursif : steamrollArray(val)
+
+      function steamrollArray(arr) {
+        return arr.reduce(
+          (accu, val) =>
+            Array.isArray(val)
+              ? accu.concat(steamrollArray(val)) // C’est quoi la récursion ? 👉 Une fonction qui s’appelle elle-même steamrollArray(val).
+              : accu.concat(val),
+          [],
+        );
+      }
+
+      const flattenedArray = steamrollArray([1, [2], [3, [[4]]]]);
+      console.log(flattenedArray); // Output: [1, 2, 3, 4]
+    </script>
+  </body>
+</html>
